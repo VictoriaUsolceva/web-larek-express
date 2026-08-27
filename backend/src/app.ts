@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { errors } from 'celebrate';
+import productsRouter from './routes/products';
+import ordersRouter from './routes/orders';
 import errorMiddleware from './middlewares/errorMiddleware';
 
 process.loadEnvFile();
@@ -13,6 +15,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 mongoose.connect(`${process.env.DB_ADDRESS}`);
+
+app.use('/product', productsRouter);
+app.use('/order', ordersRouter);
 
 app.use(errors());
 app.use(errorMiddleware);
