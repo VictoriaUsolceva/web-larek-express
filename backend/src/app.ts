@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import path from 'path';
 import { errors } from 'celebrate';
 import productsRouter from './routes/products';
 import ordersRouter from './routes/orders';
@@ -21,5 +22,7 @@ app.use('/order', ordersRouter);
 
 app.use(errors());
 app.use(errorMiddleware);
+
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => console.log(`Server run on port ${PORT}`));
