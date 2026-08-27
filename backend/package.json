@@ -27,6 +27,7 @@
     "typescript": "^5.4.5"
   },
   "dependencies": {
+    "celebrate": "^15.0.3",
     "cors": "^2.8.6",
     "express": "^4.19.2",
     "mongoose": "^8.3.2",
