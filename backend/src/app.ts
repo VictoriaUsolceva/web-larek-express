@@ -6,6 +6,7 @@ import { errors } from 'celebrate';
 import productsRouter from './routes/products';
 import ordersRouter from './routes/orders';
 import errorMiddleware from './middlewares/errorMiddleware';
+import { errorLogger, requestLogger } from './middlewares/logger';
 
 process.loadEnvFile();
 
@@ -17,8 +18,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 mongoose.connect(`${process.env.DB_ADDRESS}`);
 
+app.use(requestLogger);
+
 app.use('/product', productsRouter);
 app.use('/order', ordersRouter);
+
+app.use(errorLogger);
 
 app.use(errors());
 app.use(errorMiddleware);
