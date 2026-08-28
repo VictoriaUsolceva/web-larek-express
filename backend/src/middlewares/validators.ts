@@ -30,3 +30,14 @@ const productBodyScrema = Joi.object({
 export const productRouteBodyValidator = celebrate({
   [Segments.BODY]: productBodyScrema,
 });
+
+const userBodyScrema = Joi.object({
+  name: Joi.string().min(2).max(30).default('Ё-мое'),
+  email: Joi.string().email().required(),
+  password: Joi.string().min(6).required(),
+  tokens: Joi.object({ token: Joi.string() }),
+});
+
+export const userRouteBodyValidator = celebrate({
+  [Segments.BODY]: userBodyScrema,
+});
