@@ -1,4 +1,5 @@
 import { celebrate, Joi, Segments } from 'celebrate';
+import validator from 'validator';
 
 const orderSchema = Joi.object({
   items: Joi.array().min(1).unique().required(),
@@ -6,7 +7,7 @@ const orderSchema = Joi.object({
   payment: Joi.string().valid('card', 'online'),
   email: Joi.string().email().required(),
   phone: Joi.string()
-    .pattern(/^(\+7|8) \(\d{3}\) \d{3} \d{2} \d{2}$/)
+    .custom((v) => validator.isMobilePhone(v, 'ru-RU'))
     .required(),
   address: Joi.string().required(),
 });
