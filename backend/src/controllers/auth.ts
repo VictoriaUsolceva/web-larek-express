@@ -65,8 +65,8 @@ export const refreshAccessToken = (
         return next(new UnauthorizedError('Не валидный токен'));
       }
       const accessToken = generateAccessToken(user._id);
-      const { name, email } = user;
-      return res.send({ user: { name, email }, accessToken });
+      const { name, email, _id: id } = user;
+      return res.send({ success: true, user: { name, email, id }, accessToken });
     });
   } catch (error) {
     return next(error);
