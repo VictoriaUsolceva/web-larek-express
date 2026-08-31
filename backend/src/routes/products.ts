@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import { productRouteBodyValidator } from '../middlewares/validators';
+import { productBodyRouteValidator } from '../middlewares/validators';
 import { createProduct, getProducts } from '../controllers/products';
 
 const router = Router();
 
 router.get('/', getProducts);
-router.post('/', productRouteBodyValidator, createProduct);
+router.post('/', productBodyRouteValidator, createProduct);
 
 export default router;
