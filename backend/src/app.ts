@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser';
 import productsRouter from './routes/products';
 import ordersRouter from './routes/orders';
 import authRouter from './routes/auth';
+import fileRouter from './routes/file';
 import errorMiddleware from './middlewares/errorMiddleware';
 import { errorLogger, requestLogger } from './middlewares/logger';
 
@@ -33,6 +34,7 @@ app.use(requestLogger);
 app.use('/product', productsRouter);
 app.use('/order', ordersRouter);
 app.use('/auth', authRouter);
+app.use('/', fileRouter);
 
 app.use(errorLogger);
 
