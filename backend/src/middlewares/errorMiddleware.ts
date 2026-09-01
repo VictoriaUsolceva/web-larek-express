@@ -16,7 +16,7 @@ export default function errorMiddleware(
     || error instanceof NotFoundError
     || error instanceof UnauthorizedError
   ) {
-    return res.status(error.statusCode).send(error.message);
+    return res.status(error.statusCode).send({ message: error.message });
   }
 
   return res.status(500).send({ message: 'Произошла ошибка' });

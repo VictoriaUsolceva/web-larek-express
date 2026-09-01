@@ -88,15 +88,21 @@ export const updateProduct = async (
       image,
       description,
     },
-    { new: true },
+    { runValidators: true, new: true },
   )
     .then((product) => {
-      if (!product) next(new NotFoundError('Нет товара по заданному id'));
+      if (!product) return next(new NotFoundError('Нет товара по заданному id'));
       return res.status(200).json(product);
     })
     .catch((error) => {
       if (error instanceof Error && error.message.includes('E11000')) {
-        return next(new ConflictError(error.message));
+        return next(
+          new ConflictError('Товар с таким заголовком уже существует'),
+        );
+      }
+
+      if (error instanceof Error && error.message.includes('params')) {
+        return next(new BadRequestError('Передан не валидный ID товара'));
       }
 
       if (error instanceof MongooseError.ValidationError) {
@@ -118,5 +124,10 @@ export const deleteProduct = (
       if (!product) return next(new NotFoundError('Нет товара по заданному id'));
       return res.status(200).send(product);
     })
-    .catch((error) => next(error));
+    .catch((error) => {
+      if (error instanceof Error && error.message.includes('params')) {
+        return next(new BadRequestError('Передан не валидный ID товара'));
+      }
+      return next(error);
+    });
 };

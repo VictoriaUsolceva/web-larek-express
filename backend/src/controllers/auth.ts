@@ -109,7 +109,7 @@ export const getCurrentUser = (
         new NotFoundError('Пользователь по заданному id отсутствует в базе'),
       );
     }
-    const { email, name } = user;
-    return res.status(200).send({ user: { email, name }, success: true });
+    const { email, name, _id: id } = user;
+    return res.status(200).send({ user: { email, name, id }, success: true });
   });
 };
