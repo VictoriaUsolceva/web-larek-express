@@ -10,6 +10,7 @@ import authRouter from './routes/auth';
 import fileRouter from './routes/file';
 import errorMiddleware from './middlewares/errorMiddleware';
 import { errorLogger, requestLogger } from './middlewares/logger';
+import logger from './logger';
 
 process.loadEnvFile();
 
@@ -43,4 +44,4 @@ app.use(errorMiddleware);
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.listen(PORT, () => console.log(`Server run on port ${PORT}`));
+app.listen(PORT, () => logger.info(`Server run on port ${PORT}`));
