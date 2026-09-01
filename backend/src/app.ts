@@ -19,7 +19,7 @@ const { PORT = 3000 } = process.env;
 
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.ORIGIN_ALLOW,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization'],

@@ -5,10 +5,14 @@ import path from 'path';
 const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 function generateUniqueFileName(fileName: string) {
-  return `${Math.round(Math.random() * 1E9)}${path.extname(fileName)}`;
+  return `${Math.round(Math.random() * 1e9)}${path.extname(fileName)}`;
 }
 
-const tempDir = path.join(__dirname, '../temp');
+const tempDir = path.join(
+  __dirname,
+  '../',
+  process.env.UPLOAD_PATH_TEMP ?? 'temp',
+);
 if (!fs.existsSync(tempDir)) {
   fs.mkdirSync(tempDir, { recursive: true });
 }

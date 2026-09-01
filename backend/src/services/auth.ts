@@ -1,12 +1,14 @@
 import { Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { Types } from 'mongoose';
+import ms from 'ms';
 import User, { IUser } from '../models/user';
 import UnauthorizedError from '../errors/unauthorized-error';
 
 export async function generateRefreshToken(_id: unknown) {
   const refreshToken = jwt.sign({ _id }, 'super-strong-secret', {
-    expiresIn: '7d',
+    expiresIn: (process.env.AUTH_REFRESH_TOKEN_EXPIRY
+      ?? '7d') as ms.StringValue,
   });
   return User.updateOne(
     { _id },
@@ -16,7 +18,8 @@ export async function generateRefreshToken(_id: unknown) {
 
 export function generateAccessToken(_id: unknown) {
   const accessToken = jwt.sign({ _id }, 'super-strong-secret', {
-    expiresIn: '10m',
+    expiresIn: (process.env.AUTH_ACCESS_TOKEN_EXPIRY
+      ?? '10m') as ms.StringValue,
   });
 
   return accessToken;

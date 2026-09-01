@@ -11,7 +11,7 @@ export default async function uploadFile(
     return next(new Error('Нет файла!'));
   }
 
-  const imagePath = `/images/${file.filename}`;
+  const imagePath = `/${process.env.UPLOAD_PATH}/${file.filename}`;
 
   return res.send({ originalName: file.originalname, fileName: imagePath });
 }

@@ -21,7 +21,12 @@ export const createProduct = async (
   }: IProduct = req.body;
   try {
     await fs.rename(
-      path.join(__dirname, '../temp', image.fileName.replace('images', '')),
+      path.join(
+        __dirname,
+        '../',
+        process.env.UPLOAD_PATH_TEMP ?? 'temp',
+        image.fileName.replace(process.env.UPLOAD_PATH ?? 'images', ''),
+      ),
       path.join(__dirname, '../public', image.fileName),
     );
   } catch (error) {
@@ -61,7 +66,12 @@ export const updateProduct = async (
   if (image) {
     try {
       await fs.rename(
-        path.join(__dirname, '../temp', image.fileName.replace('images', '')),
+        path.join(
+          __dirname,
+          '../',
+          process.env.UPLOAD_PATH_TEMP ?? 'temp',
+          image.fileName.replace(process.env.UPLOAD_PATH ?? 'images', ''),
+        ),
         path.join(__dirname, '../public', image.fileName),
       );
     } catch (error) {
