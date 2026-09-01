@@ -58,8 +58,10 @@ export const refreshAccessToken = (
 ) => {
   const { refreshToken } = req.cookies;
   try {
+    if (!refreshToken) {
+      return next(new UnauthorizedError('Не валидный токен'));
+    }
     const decodeRefreshToken = decodeToken(refreshToken);
-
     return User.findById(decodeRefreshToken._id).then((user) => {
       if (!user) {
         return next(new UnauthorizedError('Не валидный токен'));
