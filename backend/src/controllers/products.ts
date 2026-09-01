@@ -92,3 +92,17 @@ export const updateProduct = async (
       return next(error);
     });
 };
+
+export const deleteProduct = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const { id } = req.params;
+  Product.findByIdAndDelete(id)
+    .then((product) => {
+      if (!product) return next(new NotFoundError('Нет товара по заданному id'));
+      return res.status(200).send(product);
+    })
+    .catch((error) => next(error));
+};
