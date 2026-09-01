@@ -2,7 +2,7 @@ import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
 
-const ALLOWED_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+const ALLOWED_MIMES = new Set(['image/png', 'image/jpg', 'image/jpeg', 'image/gif', 'image/svg+xml']);
 
 function generateUniqueFileName(fileName: string) {
   return `${Math.round(Math.random() * 1e9)}${path.extname(fileName)}`;
