@@ -69,15 +69,19 @@ export const updateProduct = async (
     }
   }
 
-  return Product.findByIdAndUpdate(id, {
-    price,
-    category,
-    title,
-    image,
-    description,
-  })
+  return Product.findByIdAndUpdate(
+    id,
+    {
+      price,
+      category,
+      title,
+      image,
+      description,
+    },
+    { new: true },
+  )
     .then((product) => {
-      if (!product) throw new NotFoundError('Нет товара по заданному id');
+      if (!product) next(new NotFoundError('Нет товара по заданному id'));
       return res.status(200).json(product);
     })
     .catch((error) => {
